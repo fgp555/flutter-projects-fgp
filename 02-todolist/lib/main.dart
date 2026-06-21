@@ -219,3 +219,16 @@ class TodoTile extends StatelessWidget {
     );
   }
 }
+
+
+/* 
+      body: Slidable(
+        endActionPane: ActionPane(
+          motion: StretchMotion(),
+          children: [
+            SlidableAction(onPressed: (context) {}, icon: Icons.delete),
+          ],
+        ),
+        child: Row(children: [Expanded(child: Text("todo.title"))]),
+      ),
+ */
