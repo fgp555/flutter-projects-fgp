@@ -1,6 +1,23 @@
 # pub.dev
 
+<!-- 
+
+# Atajos
+
+Ctrl + . = menu
+
+
+ -->
+
+
+
 ```sh
+rm -fr * && rm -fr .*
+flutter create . --org com.frankgp --project-name app --empty --platforms android
+
+flutter run
+flutter run --release
+
 # https://pub.dev/packages/provider
 # https://pub.dev/packages/video_player
 # https://i.pravatar.cc/300
@@ -14,15 +31,8 @@ flutter pub add video_player@2.9.2
 flutter pub add go_router
 flutter pub add flutter_riverpod
 
-
 flutter pub add flutter_slidable
 flutter pub add hive_flutter # localstorage
-
-
-rm -fr * && rm -fr .*
-flutter create . --org com.frankgp --project-name dev --empty --platforms android
-
-flutter run --release
 
 code android/app/src/main/AndroidManifest.xml
 <uses-permission android:name="android.permission.INTERNET"/>

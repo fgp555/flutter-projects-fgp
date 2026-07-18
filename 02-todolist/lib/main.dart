@@ -52,7 +52,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final controller = TextEditingController();
+  final TextEditingController controller = TextEditingController();
 
   final List<Todo> todos = [
     Todo(title: "Aprender Flutter"),
