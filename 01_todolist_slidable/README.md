@@ -1,4 +1,3 @@
-```sh
-flutter pub add flutter_slidable
+# app
 
-```
+A new Flutter project.

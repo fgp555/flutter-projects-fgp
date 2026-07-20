@@ -1,16 +1,15 @@
+import 'package:app/models/todo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
-import '../models/todo.dart';
-
 class TodoTile extends StatelessWidget {
-  final Todo todo;
+  final TodoModel todoItem;
   final ValueChanged<bool?> onChanged;
   final void Function(BuildContext) onDelete;
 
   const TodoTile({
     super.key,
-    required this.todo,
+    required this.todoItem,
     required this.onChanged,
     required this.onDelete,
   });
@@ -21,10 +20,10 @@ class TodoTile extends StatelessWidget {
     final colors = theme.colorScheme;
 
     return Padding(
-      padding: const EdgeInsets.all(8),
+      padding: const EdgeInsets.all(8.0),
       child: Slidable(
         endActionPane: ActionPane(
-          motion: const StretchMotion(),
+          motion: StretchMotion(),
           children: [
             SlidableAction(
               onPressed: onDelete,
@@ -35,29 +34,31 @@ class TodoTile extends StatelessWidget {
             ),
           ],
         ),
+
         child: Material(
           color: colors.surfaceContainer,
+          // color: Colors.deepPurple,
           borderRadius: BorderRadius.circular(16),
           child: InkWell(
-            borderRadius: BorderRadius.circular(16),
-            onTap: () => onChanged(!todo.completed),
+            // borderRadius: BorderRadius.circular(16),
+            onTap: () => onChanged(!todoItem.completed),
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Row(
                 children: [
                   Checkbox(
                     activeColor: colors.primary,
-                    value: todo.completed,
+                    value: todoItem.completed,
                     onChanged: onChanged,
                   ),
                   Expanded(
                     child: Text(
-                      todo.title,
+                      todoItem.title,
                       style: theme.textTheme.bodyLarge?.copyWith(
-                        decoration: todo.completed
+                        decoration: todoItem.completed
                             ? TextDecoration.lineThrough
                             : null,
-                        color: todo.completed
+                        color: todoItem.completed
                             ? colors.outline
                             : colors.onSurface,
                       ),
