@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 
-class AddTodoFab extends StatelessWidget {
-  final TextEditingController controller;
-  final VoidCallback onSave;
+class FAB extends StatelessWidget {
+  const FAB({
+    super.key,
+    required this.controller,
+    required this.onCreate, //
+  });
 
-  const AddTodoFab({super.key, required this.controller, required this.onSave});
+  final TextEditingController controller;
+  final VoidCallback onCreate;
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +18,7 @@ class AddTodoFab extends StatelessWidget {
       onPressed: () {
         showDialog(
           context: context,
-          builder: (_) {
+          builder: (context) {
             return AlertDialog(
               backgroundColor: Theme.of(
                 context,
@@ -34,13 +38,15 @@ class AddTodoFab extends StatelessWidget {
                       children: [
                         TextButton(
                           onPressed: () {
+                            // Close
                             controller.clear();
                             Navigator.pop(context);
                           },
                           child: const Text("Close"),
                         ),
                         ElevatedButton(
-                          onPressed: onSave,
+                          // Save
+                          onPressed: onCreate,
                           child: const Text("Save"),
                         ),
                       ],
@@ -56,10 +62,3 @@ class AddTodoFab extends StatelessWidget {
     );
   }
 }
-
-/* 
-floatingActionButton: AddTodoFab(
-  controller: _controller,
-  onSave: _addTodo,
-),
- */

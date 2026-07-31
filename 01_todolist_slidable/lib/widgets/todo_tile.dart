@@ -1,23 +1,22 @@
-import 'package:app/models/todo.dart';
+import 'package:app/models/todo_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
 class TodoTile extends StatelessWidget {
-  final TodoModel todoItem;
-  final ValueChanged<bool?> onChanged;
-  final void Function(BuildContext) onDelete;
-
   const TodoTile({
     super.key,
     required this.todoItem,
-    required this.onChanged,
+    required this.onUpdate,
     required this.onDelete,
   });
 
+  final TodoModel todoItem;
+  final ValueChanged<bool?> onUpdate;
+  final void Function(BuildContext) onDelete;
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+    final colorsTheme = Theme.of(context).colorScheme;
 
     return Padding(
       padding: const EdgeInsets.all(8.0),
@@ -26,41 +25,39 @@ class TodoTile extends StatelessWidget {
           motion: StretchMotion(),
           children: [
             SlidableAction(
+              backgroundColor: colorsTheme.error,
+              foregroundColor: colorsTheme.onError,
               onPressed: onDelete,
-              backgroundColor: colors.error,
-              foregroundColor: colors.onError,
               icon: Icons.delete,
               borderRadius: BorderRadius.circular(16),
             ),
           ],
         ),
-
         child: Material(
-          color: colors.surfaceContainer,
           // color: Colors.deepPurple,
           borderRadius: BorderRadius.circular(16),
+          color: colorsTheme.surfaceContainer,
           child: InkWell(
-            // borderRadius: BorderRadius.circular(16),
-            onTap: () => onChanged(!todoItem.completed),
+            onTap: () => onUpdate(!todoItem.completed),
             child: Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(8.0),
               child: Row(
                 children: [
                   Checkbox(
-                    activeColor: colors.primary,
+                    activeColor: colorsTheme.primary,
                     value: todoItem.completed,
-                    onChanged: onChanged,
+                    onChanged: onUpdate,
                   ),
                   Expanded(
                     child: Text(
                       todoItem.title,
-                      style: theme.textTheme.bodyLarge?.copyWith(
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         decoration: todoItem.completed
                             ? TextDecoration.lineThrough
                             : null,
                         color: todoItem.completed
-                            ? colors.outline
-                            : colors.onSurface,
+                            ? colorsTheme.outline
+                            : colorsTheme.onSurface,
                       ),
                     ),
                   ),

@@ -1,5 +1,5 @@
 class TodoModel {
-  final String id;
+  final int id;
   final String title;
   final bool completed;
 
@@ -9,7 +9,7 @@ class TodoModel {
     this.completed = false,
   });
 
-  TodoModel copyWith({String? id, String? title, bool? completed}) {
+  TodoModel copyWith({int? id, String? title, bool? completed}) {
     return TodoModel(
       id: id ?? this.id,
       title: title ?? this.title,
